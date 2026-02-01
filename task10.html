@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 10 - Fetch API</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .box {
+            width: 400px;
+            margin: 60px auto;
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        #quote {
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        #author {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .loading {
+            color: gray;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h3>Random Quote Generator</h3>
+
+        <button id="btn">Get Quote</button>
+
+        <p id="status"></p>
+
+        <p id="quote"></p>
+        <p id="author"></p>
+    </div>
+
+    <script>
+        var button = document.getElementById("btn");
+        var quoteText = document.getElementById("quote");
+        var authorText = document.getElementById("author");
+        var statusText = document.getElementById("status");
+
+        button.addEventListener("click", getQuote);
+
+        function getQuote() {
+            statusText.innerText = "Loading...";
+            statusText.className = "loading";
+
+            quoteText.innerText = "";
+            authorText.innerText = "";
+
+            fetch("https://api.quotable.io/random")
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error("Network response failed");
+                    }
+                    return response.json();
+                })
+                .then(function (data) {
+                    statusText.innerText = "";
+                    quoteText.innerText = '"' + data.content + '"';
+                    authorText.innerText = "- " + data.author;
+                })
+                .catch(function () {
+                    statusText.innerText = "Something went wrong. Try again.";
+                    statusText.className = "error";
+                });
+        }
+    </script>
+
+</body>
+</html>
